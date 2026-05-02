@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Crackers | Premium Festive Fireworks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">🎆 Ajay<span>Crackers</span></a>
+            <nav class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#admin-section">Admin</a>
+            </nav>
+            <div class="cart-icon-container" id="cart-toggle-btn">
+                <svg class="cart-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge">🔥 Diwali Special Mega Offer 🔥</span>
+            <h1>Light Up Your Celebrations</h1>
+            <p>Premium quality crackers and fancy fireworks at wholesale prices directly to your door.</p>
+            <a href="#products" class="btn btn-gold">Shop Now 🎆</a>
+        </div>
+    </section>
+
+    <section id="products" class="store-section">
+        <div class="container">
+            <h2 class="section-title">Our Crackers Collection</h2>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all">All Items</button>
+                <button class="filter-btn" data-category="Sparklers">Sparklers</button>
+                <button class="filter-btn" data-category="Pots">Flower Pots</button>
+                <button class="filter-btn" data-category="Rockets">Rockets & Bombs</button>
+                <button class="filter-btn" data-category="Boxes">Gift Boxes</button>
+            </div>
+
+            <div class="products-grid" id="product-list">
+                </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button id="close-cart-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-items-container">
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Amount:</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            
+            <form id="checkout-form" class="checkout-form">
+                <h4>Delivery Information</h4>
+                <div class="input-group">
+                    <input type="text" id="cust-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="cust-phone" placeholder="WhatsApp Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="cust-address" rows="3" placeholder="Full Delivery Address" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-whatsapp">Order on WhatsApp 📲</button>
+            </form>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <section id="admin-section" class="admin-section">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <p class="admin-subtitle">Manage store products directly from your browser.</p>
+            
+            <div class="admin-grid">
+                <div class="admin-form-card">
+                    <h3>Add New Item</h3>
+                    <form id="admin-add-product-form">
+                        <div class="form-group">
+                            <label for="p-name">Product Name</label>
+                            <input type="text" id="p-name" placeholder="e.g., Fancy Peacock Sparklers" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p-category">Category</label>
+                            <select id="p-category" required>
+                                <option value="Sparklers">Sparklers</option>
+                                <option value="Pots">Flower Pots</option>
+                                <option value="Rockets">Rockets & Bombs</option>
+                                <option value="Boxes">Gift Boxes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="p-price">Original Price (₹)</label>
+                            <input type="number" id="p-price" placeholder="e.g., 500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p-discount">Offer Price (₹)</label>
+                            <input type="number" id="p-discount" placeholder="e.g., 250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p-image">Image URL</label>
+                            <input type="url" id="p-image" placeholder="e.g., https://images.unsplash.com/..." required>
+                        </div>
+                        <button type="submit" class="btn btn-red">Add Product to Inventory</button>
+                    </form>
+                </div>
+
+                <div class="admin-list-card">
+                    <h3>Current Inventory</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-product-rows">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Ajay Crackers. Safe & Premium Fireworks. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
